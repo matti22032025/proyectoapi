@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Anime</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="shadow">
+          <div class="container-logo img">
+            <img src="assets/logo1.jpg" alt="">
+          </div>
+          <div>
+            Buscador de Anime
+          </div>
+          <div>
+            <button id="btn-dark-mode">Dark Mode</button>
+          </div>
+    </header>
+    
+    <section class="main-container">
+      <p>Descubre el mundo del anime</p>
+      <h1>ANIME SEARCH</h1>
+      <span>Encuentra tus series favoritas</span>
+    </section>
+
+    <div class="search">
+        <input class="shadow" id="search-input" type="text" placeholder="Buscar Anime (ej: Naruto, One Piece)">
+        <button id="btn-search">Buscar</button>
+    </div>
+    
+    <section id="personajes"></section>
+    
+    <div class="btn-container">
+      <button id="btn-load-more">Cargar más animes</button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        let currentQuery = 'Naruto';
+
+        function renderLoader() {
+            const contenedor = document.getElementById('personajes');
+            const loader = document.createElement('div'); 
+            loader.setAttribute('id', 'loader'); 
+            loader.appendChild(document.createTextNode('Cargando animes...')); 
+            contenedor.appendChild(loader);
+        }
+
+        function hideLoader(){ 
+            const contenedor = document.getElementById('personajes');
+            const loader = document.getElementById('loader');
+            if(loader) {
+                contenedor.removeChild(loader);
+            }
+        }
+
+        async function obtener_personajes(query = 'Naruto', page = 1){
+            renderLoader(); 
+            
+            try {
+                const url = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&page=${page}&limit=12`;
+                const response = await fetch(url);
+                const data = await response.json();
+                const personajes = data.data;
+                
+                console.log('animes', personajes);
+                
+                const contenedor = document.getElementById('personajes');
+                
+                if(page === 1) {
+                    contenedor.innerHTML = '';
+                }
+                
+                personajes.forEach((anime) => {
+                    const contenedor_personaje = document.createElement('div');
+                    contenedor_personaje.onclick = () => window.open(anime.url, '_blank');
+                    
+                    const imagen = document.createElement('img');
+                    imagen.src = anime.images.jpg.large_image_url;
+                    imagen.alt = anime.title;
+                    
+                    const info = document.createElement('div');
+                    info.className = 'anime-info';
+                    
+                    const titulo = document.createElement('div');
+                    titulo.className = 'anime-title';
+                    titulo.textContent = anime.title;
+                    
+                    const detalles = document.createElement('div');
+                    detalles.className = 'anime-details';
+                    detalles.textContent = `${anime.type || 'N/A'} • ${anime.episodes || '?'} episodios`;
+                    
+                    info.appendChild(titulo);
+                    info.appendChild(detalles);
+                    
+                    if(anime.score) {
+                        const score = document.createElement('div');
+                        score.className = 'anime-score';
+                        score.textContent = ` ${anime.score}`;
+                        info.appendChild(score);
+                    }
+                    
+                    contenedor_personaje.appendChild(imagen);
+                    contenedor_personaje.appendChild(info);
+                    contenedor.appendChild(contenedor_personaje);
+                }); 
+                
+                hideLoader();
+            } catch(err) {
+                console.log(err);
+                hideLoader();
+                alert('Error al cargar los animes. Por favor, intenta de nuevo.');
+            }
+        }
+
+        function loadMore(){
+            currentPage++;
+            obtener_personajes(currentQuery, currentPage);
+        }
+
+        function searchAnime() {
+            const input = document.getElementById('search-input');
+            const query = input.value.trim();
+            
+            if(query) {
+                currentQuery = query;
+                currentPage = 1;
+                obtener_personajes(currentQuery, currentPage);
+            }
+        }
+
+        function toggleDarkMode(){
+            document.body.classList.toggle('dark-mode'); 
+            const darkModeButton = document.getElementById('btn-dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                darkModeButton.textContent = 'Light Mode';
+            } else {
+                darkModeButton.textContent = 'Dark Mode';
+            }
+        }
+
+        const btnLoadMore = document.getElementById('btn-load-more');
+        btnLoadMore.addEventListener('click', loadMore);
+
+        const btnSearch = document.getElementById('btn-search');
+        btnSearch.addEventListener('click', searchAnime);
+
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') {
+                searchAnime();
+            }
+        });
+
+        const darkModeButton = document.getElementById('btn-dark-mode');
+        darkModeButton.addEventListener('click', toggleDarkMode);
+
+        obtener_personajes();
+    </script>
+</body>
+</html>

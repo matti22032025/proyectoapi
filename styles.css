@@ -1,0 +1,238 @@
+body,html{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease;
+}
+
+header{
+    background-color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.container-logo{
+    height: 50px;
+    width: 50px;
+}
+
+.container-logo img{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 30px;
+}
+
+.shadow{
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.main-container{
+    background-color: #becad4;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: background-color 0.3s ease;
+}
+
+.main-container h1{
+    margin-top: 40px;
+    font-size: 3em;
+    text-align: center;
+}
+
+.main-container p{
+    margin-top: 40px;
+}
+
+.main-container span{
+    margin-top: 40px;
+}
+
+.search{
+    margin-top:40px ;
+    display: flex;
+    justify-content:start;
+    align-items: center;
+    flex-direction: column;
+    height: 150px;
+}
+
+.search input{
+    height:30px;
+    width: 500px;
+    border-radius: 15px;
+    padding: 0 15px;
+    border: 1px solid #ccc;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.search button{
+    height: 30px;
+    width: 100px;
+    border-radius: 15px;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    background-color: #becad4;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.search button:hover{
+    background-color: #a0b5c4;
+}
+
+#personajes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    justify-items: center;
+    background-color: #f5f5f5;
+    transition: background-color 0.3s ease;
+    min-height: 400px;
+}
+
+#personajes div {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 250px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+#personajes div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+#personajes img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover; 
+}
+
+.anime-info {
+    padding: 15px;
+}
+
+.anime-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.anime-details {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.anime-score {
+    background-color: #ffd700;
+    padding: 4px 8px;
+    border-radius: 10px;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background-color: #f5f5f5;
+    transition: background-color 0.3s ease;
+}
+
+#btn-load-more, #btn-dark-mode {
+    height: 40px;
+    padding: 0 30px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    background-color: #becad4;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 14px;
+}
+
+#btn-load-more:hover, #btn-dark-mode:hover {
+    background-color: #a0b5c4;
+}
+
+#loader {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2em;
+    color: #666;
+}
+
+.dark-mode{
+    background-color: #000000 !important;
+    color: #ffffff;
+}
+
+.dark-mode header{
+    background-color: #000000;
+}
+
+.dark-mode .main-container{
+    background-color: #000000;
+    color: #fff;
+}
+
+.dark-mode .search{
+    background-color: #000000;
+}
+
+.dark-mode .search input{
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #333;
+}
+
+.dark-mode .search button{
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+.dark-mode #personajes {
+    background-color: #000000;
+}
+
+.dark-mode #personajes div {
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 8px rgba(255,255,255,0.1);
+}
+
+.dark-mode .anime-title {
+    color: #ffffff;
+}
+
+.dark-mode .anime-details {
+    color: #cccccc;
+}
+
+.dark-mode .btn-container {
+    background-color: #000000;
+}
+
+.dark-mode #btn-load-more, .dark-mode #btn-dark-mode {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+.dark-mode #loader {
+    color: #ffffff;
+}
